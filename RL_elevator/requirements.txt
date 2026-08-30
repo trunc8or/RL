@@ -1,0 +1,20 @@
+# Core numerical / RL
+numpy>=1.26,<2.0
+scipy>=1.11
+gymnasium>=0.29        # Gym-style env API 
+torch>=2.2              # for DQN/PPO networks
+
+# Config handling
+pyyaml>=6.0
+
+# Metrics, logging, plotting
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13
+tqdm>=4.66
+
+# Experiment tracking (optional but recommended once you're comparing many runs)
+tensorboard>=2.15
+
+# Testing
+pytest>=8.0

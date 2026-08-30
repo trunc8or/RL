@@ -1,0 +1,35 @@
+# default.yaml — baseline building/sim config
+
+building:
+  n_floors: 8
+  n_elevators: 2
+  floor_height_m: 3.5          # used for travel-time physics
+  ground_floor_index: 0
+
+elevator:
+  capacity: 10                  # max passengers per car
+  max_speed_mps: 2.5
+  acceleration_mps2: 1.0
+  door_open_time_s: 2.0
+  door_close_time_s: 2.0
+  dwell_time_s: 1.5             # min time doors stay open per stop
+
+simulation:
+  episode_length_s: 600        #  10 minutes
+  time_step_s: 1.0              # sim tick resolution
+  random_seed: 42
+
+traffic:
+  profile: "random"             # overridden by experiment/traffic_profiles.yaml
+  arrival_rate_per_min: 4.0     # avg passenger arrivals per minute, building-wide
+
+reward:
+  wait_time_weight: -1.0
+  travel_time_weight: -0.5
+  idle_penalty: -0.01           # small penalty for elevator sitting idle w/ pending calls
+  energy_weight: 0.0            # off by default; enable if optimizing for efficiency
+
+logging:
+  log_dir: "results/logs"
+  checkpoint_dir: "results/checkpoints"
+  log_interval_episodes: 10

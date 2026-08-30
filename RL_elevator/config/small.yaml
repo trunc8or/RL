@@ -1,0 +1,17 @@
+# small.yaml — fast iteration / debugging config
+# Inherits from default.yaml; override loader should merge these keys
+
+building:
+  n_floors: 5
+  n_elevators: 1
+
+simulation:
+  episode_length_s: 600         # 15 simulated minutes — fast episodes for debugging
+  random_seed: 42
+
+traffic:
+  arrival_rate_per_min: 1.5     # lighter load, easier for a fresh agent to learn on
+
+logging:
+  log_dir: "results/logs/small"
+  checkpoint_dir: "results/checkpoints/small"

@@ -1,0 +1,54 @@
+random:
+  type: constant
+  rate_per_min: 4.0
+  origin_floor_bias: uniform
+  destination_floor_bias: uniform
+
+up_peak:
+  type: piecewise
+  breakpoints:
+    - {time_frac: 0.0, rate_per_min: 3.0}
+    - {time_frac: 0.3, rate_per_min: 14.0}
+    - {time_frac: 0.6, rate_per_min: 14.0}
+    - {time_frac: 1.0, rate_per_min: 3.0}
+  origin_floor_bias: ground_heavy
+  destination_floor_bias: uniform
+
+down_peak:
+  type: piecewise
+  breakpoints:
+    - {time_frac: 0.0, rate_per_min: 3.0}
+    - {time_frac: 0.3, rate_per_min: 12.0}
+    - {time_frac: 0.6, rate_per_min: 12.0}
+    - {time_frac: 1.0, rate_per_min: 3.0}
+  origin_floor_bias: uniform
+  destination_floor_bias: ground_heavy
+
+lunch:
+  type: piecewise
+  breakpoints:
+    - {time_frac: 0.0, rate_per_min: 4.0}
+    - {time_frac: 0.2, rate_per_min: 10.0}
+    - {time_frac: 0.5, rate_per_min: 6.0}
+    - {time_frac: 0.7, rate_per_min: 10.0}
+    - {time_frac: 1.0, rate_per_min: 4.0}
+  origin_floor_bias: uniform
+  destination_floor_bias: ground_heavy
+
+interfloor:
+  type: constant
+  rate_per_min: 6.0
+  origin_floor_bias: uniform
+  destination_floor_bias: uniform
+
+random_low:
+  type: constant
+  rate_per_min: 2.0
+  origin_floor_bias: uniform
+  destination_floor_bias: uniform
+
+random_high:
+  type: constant
+  rate_per_min: 8.0
+  origin_floor_bias: uniform
+  destination_floor_bias: uniform
